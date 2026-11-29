@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DORA on Windows Endpoints: The ICT Risk Controls Auditors Will Actually Test — WinSentinel Blog</title>
+  <meta name="description" content="DORA audits sample real endpoint state, not policy binders. Here are the Windows controls auditors test first and how WinSentinel produces re-performable evidence." />
+  <meta name="theme-color" content="#0b0f17" />
+  <meta name="author" content="Saurav Bhattacharya" />
+  <meta property="og:title" content="DORA on Windows Endpoints: The ICT Risk Controls Auditors Will Actually Test" />
+  <meta property="og:description" content="DORA audits sample real endpoint state, not policy binders. Here are the Windows controls auditors test first and how WinSentinel produces re-performable evidence." />
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-11-29" />
+  <meta property="og:url" content="https://winsentinel.ai/blog/dora-on-windows-endpoints-the-ict-risk-controls-auditors-wil" />
+  <meta property="og:image" content="https://winsentinel.ai/og/blog-dora-on-windows-endpoints-the-ict-risk-controls-auditors-wil.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://winsentinel.ai/og/blog-dora-on-windows-endpoints-the-ict-risk-controls-auditors-wil.png" />
+  <meta name="twitter:title" content="DORA on Windows Endpoints: The ICT Risk Controls Auditors Will Actually Test" />
+  <meta name="twitter:description" content="DORA audits sample real endpoint state, not policy binders. Here are the Windows controls auditors test first and how WinSentinel produces re-performable evidence." />
+  <link rel="canonical" href="https://winsentinel.ai/blog/dora-on-windows-endpoints-the-ict-risk-controls-auditors-wil" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%2338bdf8' d='M32 4 8 14v18c0 14 10 24 24 28 14-4 24-14 24-28V14L32 4Z'/%3E%3Cpath fill='%230b0f17' d='m28 38-7-7 3-3 4 4 11-11 3 3-14 14Z'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            mono: ['ui-monospace','SFMono-Regular','Menlo','Monaco','Consolas','monospace'],
+            sans: ['Inter','ui-sans-serif','system-ui','-apple-system','Segoe UI','Roboto','sans-serif'],
+          },
+          colors: {
+            ink: { 950: '#070a11', 900: '#0b0f17', 800: '#11161f', 700: '#1a2030' },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background: radial-gradient(1200px 600px at 50% -200px, #0e1a2d 0%, #070a11 60%, #070a11 100%); }
+    .prose h2 { color: #fff; font-size: 1.5rem; font-weight: 700; margin-top: 2rem; margin-bottom: 0.75rem; }
+    .prose h3 { color: #e2e8f0; font-size: 1.125rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.5rem; }
+    .prose p { color: #cbd5e1; line-height: 1.75; margin-bottom: 1rem; }
+    .prose code { color: #7dd3fc; background: rgba(56,189,248,.08); padding: 2px 6px; border-radius: 4px; font-size: 0.875em; }
+    .prose pre { background: #11161f; border: 1px solid rgba(255,255,255,.08); border-radius: 8px; padding: 1rem; overflow-x: auto; margin: 1rem 0; }
+    .prose pre code { background: none; padding: 0; color: #e2e8f0; }
+    .prose ul { list-style: disc; padding-left: 1.5rem; color: #cbd5e1; margin-bottom: 1rem; }
+    .prose li { margin-bottom: 0.25rem; }
+    .prose a { color: #38bdf8; text-decoration: underline; text-underline-offset: 2px; }
+    .prose a:hover { color: #7dd3fc; }
+    .prose blockquote { border-left: 3px solid #38bdf8; padding-left: 1rem; color: #94a3b8; font-style: italic; margin: 1rem 0; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://winsentinel.ai/blog/dora-on-windows-endpoints-the-ict-risk-controls-auditors-wil",
+  "headline": "DORA on Windows Endpoints: The ICT Risk Controls Auditors Will Actually Test",
+  "datePublished": "2026-11-29",
+  "dateModified": "2026-11-29",
+  "url": "https://winsentinel.ai/blog/dora-on-windows-endpoints-the-ict-risk-controls-auditors-wil",
+  "mainEntityOfPage": "https://winsentinel.ai/blog/dora-on-windows-endpoints-the-ict-risk-controls-auditors-wil",
+  "description": "DORA audits sample real endpoint state, not policy binders. Here are the Windows controls auditors test first and how WinSentinel produces re-performable evidence.",
+  "author": {
+    "@type": "Person",
+    "name": "Saurav Bhattacharya"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "WinSentinel",
+    "url": "https://winsentinel.ai",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://winsentinel.ai/og/default.svg"
+    }
+  },
+  "image": "https://winsentinel.ai/og/blog-dora-on-windows-endpoints-the-ict-risk-controls-auditors-wil.png",
+  "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://winsentinel.ai/blog",
+    "name": "WinSentinel Blog"
+  }
+}
+  </script>
+<!-- Cloudflare Web Analytics (cookieless). Token is set out-of-band; loader no-ops until configured. -->
+<script>window.__WS_CF_BEACON_TOKEN__ = "__CF_BEACON_TOKEN__";</script>
+<script defer src="/js/cf-analytics.js"></script>
+</head>
+<body class="font-sans text-slate-200 antialiased">
+
+<div id="site-header"></div>
+
+<article class="max-w-3xl mx-auto px-6 pt-14 pb-20">
+  <a href="/blog" class="text-sm text-sky-400 hover:text-sky-300">← All posts</a>
+  <time class="mt-8 block text-xs text-slate-500 uppercase tracking-wider">November 29, 2026</time>
+  <h1 class="mt-2 text-3xl md:text-4xl font-bold text-white leading-tight">DORA on Windows Endpoints: The ICT Risk Controls Auditors Will Actually Test</h1>
+  <p class="mt-4 text-lg text-slate-300">DORA audits sample real endpoint state, not policy binders. Here are the Windows controls auditors test first and how WinSentinel produces re-performable evidence.</p>
+
+  <div class="prose mt-8">
+<p>The EU Digital Operational Resilience Act (Regulation 2022/2554, DORA) has applied since 17 January 2025, and for Windows estates it changes the audit conversation in one specific way: DORA does not ask whether you have a policy. It asks whether you can show the control operating, on the endpoint, with evidence an auditor can re-perform. Banks, insurers, investment firms, payment institutions, and the ICT providers who serve them all face the same test, and Windows workstations and servers are where most of the testable controls live.</p>
+
+<h2>What DORA Actually Requires on an Endpoint</h2>
+<p>Three clusters of Articles do most of the work. Articles 5 to 15 cover ICT risk management: identify assets, assess risk, protect, detect, respond, and learn. Article 9 is the protection core — access control, encryption, patching, and network segmentation. Article 10 requires detection capability, including logging and monitoring that survives an attacker trying to blind it. Article 11 covers response and recovery, Article 17 incident classification and reporting, and Article 24 requires a digital operational resilience testing programme. None of this is abstract. Every clause lands on a setting, a log, or a timestamp on a Windows machine.</p>
+
+<h2>The Controls Auditors Will Test First</h2>
+<p>Expect sampling, not interviews. An auditor working under DORA will pick machines and ask for the state, not the standard. The recurring checks are:</p>
+<ul>
+<li><strong>Asset and configuration inventory (Article 8).</strong> Can you enumerate every Windows endpoint, its build, and its criticality — and prove the list is complete? Stale inventory is the most common early finding, because every later control depends on it.</li>
+<li><strong>Identity and access (Article 9).</strong> Local administrator membership, dormant accounts, password policy, and whether privileged access is constrained. Standing local admin on a teller workstation is an Article 9 failure with a name attached.</li>
+<li><strong>Patch and vulnerability posture (Article 9).</strong> Patch latency by severity, unsupported operating systems, and end-of-life software still executing. DORA expects risk-based remediation timelines, evidenced per machine.</li>
+<li><strong>Encryption and data protection (Article 9).</strong> BitLocker state and key protectors, TLS configuration, and whether data at rest and in transit meet the stated standard.</li>
+<li><strong>Logging and detection (Article 10).</strong> Audit policy depth, log retention, time synchronisation, and whether logs leave the machine before an attacker can clear them. A machine that logs only to itself fails the spirit of Article 10 even if the policy looks right.</li>
+<li><strong>Backup and recovery readiness (Article 11).</strong> Volume Shadow Copy state, recovery configuration, and evidence that restores have been tested — not merely scheduled.</li>
+</ul>
+
+<h2>Where Windows Estates Usually Fail</h2>
+<p>The pattern is consistent. The gold image is compliant; the estate is not. Drift accumulates through help-desk exceptions, local firewall rules added for one application and never removed, Defender exclusions granted during an incident, and audit policy quietly overwritten by a later Group Policy object. DORA treats that drift as a risk-management failure, because the risk assessment was written against the image, not the fleet. The second pattern is evidence quality: screenshots and point-in-time exports that cannot be tied to a machine identity or a point in time. Auditors discount evidence they cannot re-perform.</p>
+
+<h2>How WinSentinel Maps to DORA</h2>
+<p>WinSentinel was built for exactly this evidence problem. On a single machine, the free edition runs all 64 audit modules with no limits — the same checks an auditor samples, run by you first. The modules relevant to a DORA programme include local account and privilege audits, BitLocker and encryption posture, Windows Update and patch-latency checks, firewall rule analysis, audit-policy and event-log hardening, Defender configuration including tamper protection and exclusions, and service and persistence-surface reviews. Each finding carries the observed value, the expected value, and a severity, so the output reads as audit evidence rather than a score.</p>
+<p>Run it the way an auditor would:</p>
+<pre><code>winsentinel audit --format json --output dora-evidence.json
+winsentinel audit --module bitlocker,firewall,audit-policy,local-accounts</code></pre>
+<p>For a regulated organisation the harder problem is not one machine, it is proving the state of every machine on the same day. That is the Pro tier: fleet orchestration with a central node, agent management, compliance rollups by entity and location, and drift alerts when a node regresses from the approved baseline. DORA Articles 5 and 8 put accountability on the management body and require ICT risk to be managed at entity level — a rollup that shows which branches are patch-current and which are not is how that accountability becomes operational instead of rhetorical.</p>
+
+<h2>Building the Evidence Pack</h2>
+<p>A workable DORA endpoint routine is short. Audit weekly, remediate by severity with the Article 9 controls first, and keep the dated JSON output with the machine identity intact. Before a resilience test under Article 24, run a full audit and file it as the pre-test baseline; after the test, run it again and file the delta. When an incident occurs, the pre-incident audit is the fastest way to answer the Article 17 classification questions about scope and impact. The discipline DORA rewards is not a perfect score. It is a short, honest loop: measure, fix, re-measure, and keep the receipts.</p>
+  </div>
+
+  <nav class="mt-16 pt-8 border-t border-white/10 flex items-center justify-between gap-6 text-sm text-slate-400">
+    <span></span>
+    <a href="/blog/fleet-hardening-rollouts-why-canary-rings-beat-big-bang-chan" class="hover:text-white text-right">Fleet Hardening Rollouts: Why Canary Rings Beat Big-Bang Changes Every Time →</a>
+  </nav>
+</article>
+
+<div id="site-footer"></div>
+<script src="/components/nav.js"></script>
+</body>
+</html>
