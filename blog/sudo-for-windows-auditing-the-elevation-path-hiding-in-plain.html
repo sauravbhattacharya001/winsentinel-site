@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sudo for Windows: Auditing the Elevation Path Hiding in Plain Sight — WinSentinel Blog</title>
+  <meta name="description" content="Sudo for Windows adds a new elevation path to Windows 11 24H2. Here are the three modes ranked by risk, the registry values to audit, and a sensible baseline." />
+  <meta name="theme-color" content="#0b0f17" />
+  <meta name="author" content="Saurav Bhattacharya" />
+  <meta property="og:title" content="Sudo for Windows: Auditing the Elevation Path Hiding in Plain Sight" />
+  <meta property="og:description" content="Sudo for Windows adds a new elevation path to Windows 11 24H2. Here are the three modes ranked by risk, the registry values to audit, and a sensible baseline." />
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-12-15" />
+  <meta property="og:url" content="https://winsentinel.ai/blog/sudo-for-windows-auditing-the-elevation-path-hiding-in-plain" />
+  <meta property="og:image" content="https://winsentinel.ai/og/blog-sudo-for-windows-auditing-the-elevation-path-hiding-in-plain.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://winsentinel.ai/og/blog-sudo-for-windows-auditing-the-elevation-path-hiding-in-plain.png" />
+  <meta name="twitter:title" content="Sudo for Windows: Auditing the Elevation Path Hiding in Plain Sight" />
+  <meta name="twitter:description" content="Sudo for Windows adds a new elevation path to Windows 11 24H2. Here are the three modes ranked by risk, the registry values to audit, and a sensible baseline." />
+  <link rel="canonical" href="https://winsentinel.ai/blog/sudo-for-windows-auditing-the-elevation-path-hiding-in-plain" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%2338bdf8' d='M32 4 8 14v18c0 14 10 24 24 28 14-4 24-14 24-28V14L32 4Z'/%3E%3Cpath fill='%230b0f17' d='m28 38-7-7 3-3 4 4 11-11 3 3-14 14Z'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            mono: ['ui-monospace','SFMono-Regular','Menlo','Monaco','Consolas','monospace'],
+            sans: ['Inter','ui-sans-serif','system-ui','-apple-system','Segoe UI','Roboto','sans-serif'],
+          },
+          colors: {
+            ink: { 950: '#070a11', 900: '#0b0f17', 800: '#11161f', 700: '#1a2030' },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background: radial-gradient(1200px 600px at 50% -200px, #0e1a2d 0%, #070a11 60%, #070a11 100%); }
+    .prose h2 { color: #fff; font-size: 1.5rem; font-weight: 700; margin-top: 2rem; margin-bottom: 0.75rem; }
+    .prose h3 { color: #e2e8f0; font-size: 1.125rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.5rem; }
+    .prose p { color: #cbd5e1; line-height: 1.75; margin-bottom: 1rem; }
+    .prose code { color: #7dd3fc; background: rgba(56,189,248,.08); padding: 2px 6px; border-radius: 4px; font-size: 0.875em; }
+    .prose pre { background: #11161f; border: 1px solid rgba(255,255,255,.08); border-radius: 8px; padding: 1rem; overflow-x: auto; margin: 1rem 0; }
+    .prose pre code { background: none; padding: 0; color: #e2e8f0; }
+    .prose ul { list-style: disc; padding-left: 1.5rem; color: #cbd5e1; margin-bottom: 1rem; }
+    .prose li { margin-bottom: 0.25rem; }
+    .prose a { color: #38bdf8; text-decoration: underline; text-underline-offset: 2px; }
+    .prose a:hover { color: #7dd3fc; }
+    .prose blockquote { border-left: 3px solid #38bdf8; padding-left: 1rem; color: #94a3b8; font-style: italic; margin: 1rem 0; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://winsentinel.ai/blog/sudo-for-windows-auditing-the-elevation-path-hiding-in-plain",
+  "headline": "Sudo for Windows: Auditing the Elevation Path Hiding in Plain Sight",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
+  "url": "https://winsentinel.ai/blog/sudo-for-windows-auditing-the-elevation-path-hiding-in-plain",
+  "mainEntityOfPage": "https://winsentinel.ai/blog/sudo-for-windows-auditing-the-elevation-path-hiding-in-plain",
+  "description": "Sudo for Windows adds a new elevation path to Windows 11 24H2. Here are the three modes ranked by risk, the registry values to audit, and a sensible baseline.",
+  "author": {
+    "@type": "Person",
+    "name": "Saurav Bhattacharya"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "WinSentinel",
+    "url": "https://winsentinel.ai",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://winsentinel.ai/og/default.svg"
+    }
+  },
+  "image": "https://winsentinel.ai/og/blog-sudo-for-windows-auditing-the-elevation-path-hiding-in-plain.png",
+  "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://winsentinel.ai/blog",
+    "name": "WinSentinel Blog"
+  }
+}
+  </script>
+<!-- Cloudflare Web Analytics (cookieless). Token is set out-of-band; loader no-ops until configured. -->
+<script>window.__WS_CF_BEACON_TOKEN__ = "__CF_BEACON_TOKEN__";</script>
+<script defer src="/js/cf-analytics.js"></script>
+</head>
+<body class="font-sans text-slate-200 antialiased">
+
+<div id="site-header"></div>
+
+<article class="max-w-3xl mx-auto px-6 pt-14 pb-20">
+  <a href="/blog" class="text-sm text-sky-400 hover:text-sky-300">← All posts</a>
+  <time class="mt-8 block text-xs text-slate-500 uppercase tracking-wider">December 15, 2026</time>
+  <h1 class="mt-2 text-3xl md:text-4xl font-bold text-white leading-tight">Sudo for Windows: Auditing the Elevation Path Hiding in Plain Sight</h1>
+  <p class="mt-4 text-lg text-slate-300">Sudo for Windows adds a new elevation path to Windows 11 24H2. Here are the three modes ranked by risk, the registry values to audit, and a sensible baseline.</p>
+
+  <div class="prose mt-8">
+<p>Windows 11 version 24H2 quietly shipped something Unix admins have had for decades: <strong>sudo</strong>. Type <code>sudo</code> in an unelevated console, approve the UAC prompt, and the command runs as administrator. It is genuinely useful for developers, and it is also a brand-new elevation path on every machine where someone has flipped it on. If your hardening baseline was written before 24H2, it almost certainly says nothing about sudo at all — which means the setting is drifting by default, one developer laptop at a time.</p>
+
+<h2>Why sudo changes your elevation model</h2>
+<p>Traditional Windows elevation is loud. Right-click, Run as administrator, a separate elevated window with a different title bar and often a different color scheme. That friction is annoying, and it is also a signal: everyone in the room, including the user, can see when a shell crosses the line into admin territory.</p>
+<p>Sudo compresses that signal. Depending on the mode, the elevated command can run in the same window, in the same session, with input flowing from the same console an unelevated process just used. The UAC prompt still appears — sudo does not bypass consent — but the boundary between "my shell" and "an admin shell" gets much thinner. For an attacker who has already landed code execution as the user, a thin boundary is an opportunity: anything that can influence what the user types, pastes, or runs next is now one approval click away from SYSTEM-adjacent power. ClickFix-style social engineering already trains users to paste commands into terminals; sudo gives those pasted commands a shorter path to elevation.</p>
+
+<h2>The three modes, ranked by risk</h2>
+<p>Sudo for Windows runs in one of three modes, and they are not equally safe:</p>
+<ul>
+<li><strong>In a new window</strong> — the elevated process opens in its own console window. This is closest to the classic Run as administrator experience and the easiest mode to reason about. The elevated context is visually and structurally separate.</li>
+<li><strong>With input disabled</strong> — the elevated process runs in the current window, but its input handle is closed, so nothing in that console can feed it keystrokes. Output still appears inline. This is a good middle ground for commands that run to completion without prompting.</li>
+<li><strong>Inline</strong> — the elevated process runs in the current window and accepts input from it, exactly like sudo on Linux. Most convenient, least isolation: the elevated process shares a console with whatever unelevated code was running there a moment ago.</li>
+</ul>
+<p>Sudo is disabled by default. It gets enabled per machine, under <strong>Settings &gt; System &gt; For developers &gt; Enable sudo</strong>, and enabling it requires administrator rights. That last point matters for your audit: a machine with sudo on is a machine where someone with admin rights made a deliberate choice — or where your provisioning image made it for them and nobody noticed.</p>
+
+<h2>What to audit</h2>
+<p>The local setting lives in the registry, which makes it cheap to check at scale:</p>
+<pre><code>HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Sudo
+  Enabled (DWORD)
+    0 = disabled
+    1 = in a new window
+    2 = with input disabled
+    3 = inline</code></pre>
+<p>A practical audit asks four questions. Is sudo enabled at all? Which mode is configured, and is inline mode justified on this class of machine? Who holds local admin rights here, since sudo only amplifies rights a user already has? And what is the UAC posture — prompt for consent on the secure desktop, or the weaker settings that turn the approval click into a formality? Sudo plus silent UAC elevation is the combination that should make you put down your coffee.</p>
+<p>For managed fleets, Microsoft provides a policy to cap what users can choose: the Sudo policy CSP (<code>./Device/Vendor/MSFT/Policy/Config/Sudo/EnableSudo</code>) accepts the same 0–3 values as a <em>maximum</em> allowed mode, backed by the registry key <code>HKLM\SOFTWARE\Policies\Microsoft\Windows\Sudo</code>. Set it to 0 and sudo is off everywhere, no exceptions. Set it to 1 or 2 and developers keep the convenience while inline mode stays off the table. That is the right shape for a control: a ceiling set centrally, with the local choice allowed only below it.</p>
+
+<h2>A sensible baseline</h2>
+<ul>
+<li><strong>Standard user machines:</strong> sudo disabled by policy. There is no workflow on a finance laptop that needs it.</li>
+<li><strong>Developer workstations:</strong> allow new-window or input-disabled mode; treat inline as an exception that needs a reason.</li>
+<li><strong>Servers:</strong> disabled. Admin work on a server should be deliberate, logged, and ideally just-in-time — not a convenience prefix.</li>
+<li><strong>Everywhere:</strong> pair the sudo decision with least-privilege local admin membership and a UAC prompt on the secure desktop. Sudo does not create privilege, but it lowers the cost of using privilege carelessly.</li>
+</ul>
+
+<h2>Where WinSentinel fits</h2>
+<p>Elevation paths are exactly the kind of setting that drifts silently: enabled during a debugging session, left on after the project ends, copied into an image, inherited by fifty machines. WinSentinel audits the local elevation posture on a single machine — all 64 audit modules, free, with no limits on that one machine — so you can see the admin membership, UAC configuration, and related hardening state that determine whether sudo is a convenience or a liability. When you need that answer across every workstation in the organization, with central policy ceilings, compliance rollups, and drift alerts when a machine quietly flips a setting back, that fleet orchestration is what WinSentinel Pro is for.</p>
+<p>Sudo for Windows is a good feature. Good features still need a baseline, an owner, and an audit. Decide which machines get it, cap the mode centrally, and check the registry value the way you check every other elevation control — because attackers will.</p>
+  </div>
+
+  <nav class="mt-16 pt-8 border-t border-white/10 flex items-center justify-between gap-6 text-sm text-slate-400">
+    <span></span>
+    <a href="/blog/human-approval-gates-in-security-automation-fast-where-safe-" class="hover:text-white text-right">Human Approval Gates in Security Automation: Fast Where Safe, Paused Where It Matters →</a>
+  </nav>
+</article>
+
+<div id="site-footer"></div>
+<script src="/components/nav.js"></script>
+</body>
+</html>
