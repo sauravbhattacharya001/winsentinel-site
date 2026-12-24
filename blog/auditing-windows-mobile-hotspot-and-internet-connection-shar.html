@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Auditing Windows Mobile Hotspot and Internet Connection Sharing: The Second Network You Did Not Approve — WinSentinel Blog</title>
+  <meta name="description" content="A Windows mobile hotspot turns an endpoint into an unmanaged router. Here is how to audit ICS, IP forwarding, and adapter bridging, and harden them with policy." />
+  <meta name="theme-color" content="#0b0f17" />
+  <meta name="author" content="Saurav Bhattacharya" />
+  <meta property="og:title" content="Auditing Windows Mobile Hotspot and Internet Connection Sharing: The Second Network You Did Not Approve" />
+  <meta property="og:description" content="A Windows mobile hotspot turns an endpoint into an unmanaged router. Here is how to audit ICS, IP forwarding, and adapter bridging, and harden them with policy." />
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-12-24" />
+  <meta property="og:url" content="https://winsentinel.ai/blog/auditing-windows-mobile-hotspot-and-internet-connection-shar" />
+  <meta property="og:image" content="https://winsentinel.ai/og/blog-auditing-windows-mobile-hotspot-and-internet-connection-shar.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://winsentinel.ai/og/blog-auditing-windows-mobile-hotspot-and-internet-connection-shar.png" />
+  <meta name="twitter:title" content="Auditing Windows Mobile Hotspot and Internet Connection Sharing: The Second Network You Did Not Approve" />
+  <meta name="twitter:description" content="A Windows mobile hotspot turns an endpoint into an unmanaged router. Here is how to audit ICS, IP forwarding, and adapter bridging, and harden them with policy." />
+  <link rel="canonical" href="https://winsentinel.ai/blog/auditing-windows-mobile-hotspot-and-internet-connection-shar" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%2338bdf8' d='M32 4 8 14v18c0 14 10 24 24 28 14-4 24-14 24-28V14L32 4Z'/%3E%3Cpath fill='%230b0f17' d='m28 38-7-7 3-3 4 4 11-11 3 3-14 14Z'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            mono: ['ui-monospace','SFMono-Regular','Menlo','Monaco','Consolas','monospace'],
+            sans: ['Inter','ui-sans-serif','system-ui','-apple-system','Segoe UI','Roboto','sans-serif'],
+          },
+          colors: {
+            ink: { 950: '#070a11', 900: '#0b0f17', 800: '#11161f', 700: '#1a2030' },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background: radial-gradient(1200px 600px at 50% -200px, #0e1a2d 0%, #070a11 60%, #070a11 100%); }
+    .prose h2 { color: #fff; font-size: 1.5rem; font-weight: 700; margin-top: 2rem; margin-bottom: 0.75rem; }
+    .prose h3 { color: #e2e8f0; font-size: 1.125rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.5rem; }
+    .prose p { color: #cbd5e1; line-height: 1.75; margin-bottom: 1rem; }
+    .prose code { color: #7dd3fc; background: rgba(56,189,248,.08); padding: 2px 6px; border-radius: 4px; font-size: 0.875em; }
+    .prose pre { background: #11161f; border: 1px solid rgba(255,255,255,.08); border-radius: 8px; padding: 1rem; overflow-x: auto; margin: 1rem 0; }
+    .prose pre code { background: none; padding: 0; color: #e2e8f0; }
+    .prose ul { list-style: disc; padding-left: 1.5rem; color: #cbd5e1; margin-bottom: 1rem; }
+    .prose li { margin-bottom: 0.25rem; }
+    .prose a { color: #38bdf8; text-decoration: underline; text-underline-offset: 2px; }
+    .prose a:hover { color: #7dd3fc; }
+    .prose blockquote { border-left: 3px solid #38bdf8; padding-left: 1rem; color: #94a3b8; font-style: italic; margin: 1rem 0; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://winsentinel.ai/blog/auditing-windows-mobile-hotspot-and-internet-connection-shar",
+  "headline": "Auditing Windows Mobile Hotspot and Internet Connection Sharing: The Second Network You Did Not Approve",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "url": "https://winsentinel.ai/blog/auditing-windows-mobile-hotspot-and-internet-connection-shar",
+  "mainEntityOfPage": "https://winsentinel.ai/blog/auditing-windows-mobile-hotspot-and-internet-connection-shar",
+  "description": "A Windows mobile hotspot turns an endpoint into an unmanaged router. Here is how to audit ICS, IP forwarding, and adapter bridging, and harden them with policy.",
+  "author": {
+    "@type": "Person",
+    "name": "Saurav Bhattacharya"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "WinSentinel",
+    "url": "https://winsentinel.ai",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://winsentinel.ai/og/default.svg"
+    }
+  },
+  "image": "https://winsentinel.ai/og/blog-auditing-windows-mobile-hotspot-and-internet-connection-shar.png",
+  "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://winsentinel.ai/blog",
+    "name": "WinSentinel Blog"
+  }
+}
+  </script>
+<!-- Cloudflare Web Analytics (cookieless). Token is set out-of-band; loader no-ops until configured. -->
+<script>window.__WS_CF_BEACON_TOKEN__ = "__CF_BEACON_TOKEN__";</script>
+<script defer src="/js/cf-analytics.js"></script>
+</head>
+<body class="font-sans text-slate-200 antialiased">
+
+<div id="site-header"></div>
+
+<article class="max-w-3xl mx-auto px-6 pt-14 pb-20">
+  <a href="/blog" class="text-sm text-sky-400 hover:text-sky-300">← All posts</a>
+  <time class="mt-8 block text-xs text-slate-500 uppercase tracking-wider">December 24, 2026</time>
+  <h1 class="mt-2 text-3xl md:text-4xl font-bold text-white leading-tight">Auditing Windows Mobile Hotspot and Internet Connection Sharing: The Second Network You Did Not Approve</h1>
+  <p class="mt-4 text-lg text-slate-300">A Windows mobile hotspot turns an endpoint into an unmanaged router. Here is how to audit ICS, IP forwarding, and adapter bridging, and harden them with policy.</p>
+
+  <div class="prose mt-8">
+<p>Every Windows laptop you manage has two network personalities. The first is the one you approved: corporate Wi-Fi, a wired dock, maybe a VPN tunnel with split-tunneling rules you argued about in a design review. The second is the one a user can create in about fifteen seconds from Settings: a mobile hotspot, backed by Internet Connection Sharing (ICS), that turns the machine into a router for whatever devices happen to be nearby. That second network rarely appears in your inventory, never goes through your NAC, and ignores your firewall policy.</p>
+
+<h2>Why a hotspot is a security boundary problem, not a convenience feature</h2>
+
+<p>ICS does three things that should make a security engineer sit up. First, it enables IP forwarding and NAT on a machine that was supposed to be an endpoint, so traffic from hotspot clients egresses under the laptop identity — through your VPN, your proxy exceptions, and your egress allowlists, attributed to a managed device. Second, it bridges trust zones: a personal phone, a conference-room TV, or a contractor laptop joined to the hotspot is now one hop from the corporate LAN side of that machine, with the host firewall as the only referee. Third, it creates a rogue access point with your SSID naming conventions and a password the user chose, which is exactly the setup credential-harvesting and evil-twin attacks imitate. None of this requires admin rights in the default configuration, which is precisely why it drifts on unnoticed.</p>
+
+<h2>What to audit on a single machine</h2>
+
+<p>A useful audit checks state, capability, and policy, because any one of them alone lies to you. A hotspot that is off today but one click from on is a different finding from a hotspot that policy forbids.</p>
+
+<ul>
+<li><strong>Is ICS active right now?</strong> The SharedAccess service running, plus a NAT or forwarding configuration present, means sharing is live. Check the service state and look for the ICS private interface address range (the familiar 192.168.137.0/24) on any adapter.</li>
+<li><strong>Is a hotspot or hosted network configured?</strong> A saved hotspot SSID and password, or a hosted network in allow mode, tells you the feature has been used even if it is off at audit time. <code>netsh wlan show hostednetwork</code> and the WLAN interface list are the quick manual checks.</li>
+<li><strong>Is IP forwarding enabled?</strong> <code>Get-NetIPInterface</code> reporting forwarding enabled on a workstation interface is a finding on its own, hotspot or not. Endpoints should not route.</li>
+<li><strong>Are adapters bridged?</strong> A network bridge object joining a corporate interface to anything else bypasses per-interface firewall profiles. It should never exist on a managed endpoint.</li>
+<li><strong>What does policy say?</strong> The Group Policy setting <em>Prohibit use of Internet Connection Sharing on your DNS domain network</em> (under Network Connections) is the domain-side control, and the Windows Connection Manager policies govern whether the machine can share its connection at all. If neither is set, you are relying on user goodwill.</li>
+</ul>
+
+<pre><code>Get-Service SharedAccess
+Get-NetIPInterface | Where-Object Forwarding -eq Enabled
+Get-NetAdapter | Where-Object InterfaceDescription -match Bridge
+netsh wlan show hostednetwork</code></pre>
+
+<h2>Hardening that survives contact with users</h2>
+
+<p>Start with policy, not service surgery. Disabling the SharedAccess service outright breaks legitimate hotspot use for the traveling executive who actually needs it, and it tends to get quietly re-enabled by the next troubleshooting session. The domain prohibition policy is the cleaner control: on the corporate network, sharing is refused; off it, the feature still works where the business accepts the risk. Pair it with a firewall profile review — the ICS interface should never permit inbound file sharing or remote management — and a written decision on whether hotspots are allowed on managed devices at all.</p>
+
+<p>Then verify on a schedule: users change this casually and change it back rarely. A GPO push proves intent; a recurring audit proves state — and the gap between baseline and machine is where incidents live.</p>
+
+<h2>Where WinSentinel fits</h2>
+
+<p>WinSentinel audits network and service configuration as part of its 64 audit modules, and the free edition gives you the full set on a single machine — so you can check your own laptop, a lab box, or the one suspicious endpoint from a ticket today, with no feature held back. When the question changes from one machine to whether any of your 200 laptops quietly became routers this week, that is what Pro is for: fleet orchestration with a central node, agent management, compliance rollups, and drift alerts when a node regresses from the baseline. One machine, full power, free. The fleet view is the paid part — not the audit itself.</p>
+
+<p>Check one machine before you finish reading this. If the hotspot toggle is available, unpolicied, and one click from bridging your LAN to a personal phone, you have found the cheapest hardening win of your week.</p>
+  </div>
+
+  <nav class="mt-16 pt-8 border-t border-white/10 flex items-center justify-between gap-6 text-sm text-slate-400">
+    <span></span>
+    <a href="/blog/security-automation-needs-a-circuit-breaker-not-just-a-kill-" class="hover:text-white text-right">Security Automation Needs a Circuit Breaker, Not Just a Kill Switch →</a>
+  </nav>
+</article>
+
+<div id="site-footer"></div>
+<script src="/components/nav.js"></script>
+</body>
+</html>
