@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Device Code Phishing: The Login Page Is Real and the Token Goes to the Attacker — WinSentinel Blog</title>
+  <meta name="description" content="Device code phishing uses the genuine Microsoft login page to hand attackers an authenticated session. Block the flow, audit endpoint hygiene, and narrow the blast radius." />
+  <meta name="theme-color" content="#0b0f17" />
+  <meta name="author" content="Saurav Bhattacharya" />
+  <meta property="og:title" content="Device Code Phishing: The Login Page Is Real and the Token Goes to the Attacker" />
+  <meta property="og:description" content="Device code phishing uses the genuine Microsoft login page to hand attackers an authenticated session. Block the flow, audit endpoint hygiene, and narrow the blast radius." />
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-12-27" />
+  <meta property="og:url" content="https://winsentinel.ai/blog/device-code-phishing-the-login-page-is-real-and-the-token-go" />
+  <meta property="og:image" content="https://winsentinel.ai/og/blog-device-code-phishing-the-login-page-is-real-and-the-token-go.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://winsentinel.ai/og/blog-device-code-phishing-the-login-page-is-real-and-the-token-go.png" />
+  <meta name="twitter:title" content="Device Code Phishing: The Login Page Is Real and the Token Goes to the Attacker" />
+  <meta name="twitter:description" content="Device code phishing uses the genuine Microsoft login page to hand attackers an authenticated session. Block the flow, audit endpoint hygiene, and narrow the blast radius." />
+  <link rel="canonical" href="https://winsentinel.ai/blog/device-code-phishing-the-login-page-is-real-and-the-token-go" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%2338bdf8' d='M32 4 8 14v18c0 14 10 24 24 28 14-4 24-14 24-28V14L32 4Z'/%3E%3Cpath fill='%230b0f17' d='m28 38-7-7 3-3 4 4 11-11 3 3-14 14Z'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            mono: ['ui-monospace','SFMono-Regular','Menlo','Monaco','Consolas','monospace'],
+            sans: ['Inter','ui-sans-serif','system-ui','-apple-system','Segoe UI','Roboto','sans-serif'],
+          },
+          colors: {
+            ink: { 950: '#070a11', 900: '#0b0f17', 800: '#11161f', 700: '#1a2030' },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background: radial-gradient(1200px 600px at 50% -200px, #0e1a2d 0%, #070a11 60%, #070a11 100%); }
+    .prose h2 { color: #fff; font-size: 1.5rem; font-weight: 700; margin-top: 2rem; margin-bottom: 0.75rem; }
+    .prose h3 { color: #e2e8f0; font-size: 1.125rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.5rem; }
+    .prose p { color: #cbd5e1; line-height: 1.75; margin-bottom: 1rem; }
+    .prose code { color: #7dd3fc; background: rgba(56,189,248,.08); padding: 2px 6px; border-radius: 4px; font-size: 0.875em; }
+    .prose pre { background: #11161f; border: 1px solid rgba(255,255,255,.08); border-radius: 8px; padding: 1rem; overflow-x: auto; margin: 1rem 0; }
+    .prose pre code { background: none; padding: 0; color: #e2e8f0; }
+    .prose ul { list-style: disc; padding-left: 1.5rem; color: #cbd5e1; margin-bottom: 1rem; }
+    .prose li { margin-bottom: 0.25rem; }
+    .prose a { color: #38bdf8; text-decoration: underline; text-underline-offset: 2px; }
+    .prose a:hover { color: #7dd3fc; }
+    .prose blockquote { border-left: 3px solid #38bdf8; padding-left: 1rem; color: #94a3b8; font-style: italic; margin: 1rem 0; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://winsentinel.ai/blog/device-code-phishing-the-login-page-is-real-and-the-token-go",
+  "headline": "Device Code Phishing: The Login Page Is Real and the Token Goes to the Attacker",
+  "datePublished": "2026-12-27",
+  "dateModified": "2026-12-27",
+  "url": "https://winsentinel.ai/blog/device-code-phishing-the-login-page-is-real-and-the-token-go",
+  "mainEntityOfPage": "https://winsentinel.ai/blog/device-code-phishing-the-login-page-is-real-and-the-token-go",
+  "description": "Device code phishing uses the genuine Microsoft login page to hand attackers an authenticated session. Block the flow, audit endpoint hygiene, and narrow the blast radius.",
+  "author": {
+    "@type": "Person",
+    "name": "Saurav Bhattacharya"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "WinSentinel",
+    "url": "https://winsentinel.ai",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://winsentinel.ai/og/default.svg"
+    }
+  },
+  "image": "https://winsentinel.ai/og/blog-device-code-phishing-the-login-page-is-real-and-the-token-go.png",
+  "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://winsentinel.ai/blog",
+    "name": "WinSentinel Blog"
+  }
+}
+  </script>
+<!-- Cloudflare Web Analytics (cookieless). Token is set out-of-band; loader no-ops until configured. -->
+<script>window.__WS_CF_BEACON_TOKEN__ = "__CF_BEACON_TOKEN__";</script>
+<script defer src="/js/cf-analytics.js"></script>
+</head>
+<body class="font-sans text-slate-200 antialiased">
+
+<div id="site-header"></div>
+
+<article class="max-w-3xl mx-auto px-6 pt-14 pb-20">
+  <a href="/blog" class="text-sm text-sky-400 hover:text-sky-300">← All posts</a>
+  <time class="mt-8 block text-xs text-slate-500 uppercase tracking-wider">December 27, 2026</time>
+  <h1 class="mt-2 text-3xl md:text-4xl font-bold text-white leading-tight">Device Code Phishing: The Login Page Is Real and the Token Goes to the Attacker</h1>
+  <p class="mt-4 text-lg text-slate-300">Device code phishing uses the genuine Microsoft login page to hand attackers an authenticated session. Block the flow, audit endpoint hygiene, and narrow the blast radius.</p>
+
+  <div class="prose mt-8">
+<p>Most phishing advice rests on one comforting assumption: if the login page is genuine, the login is safe. Device code phishing breaks that assumption completely. The victim visits the real Microsoft sign-in page, enters a real code, completes real multi-factor authentication, and hands the resulting session to the attacker. No password is stolen, no malware runs, and nothing on the endpoint looks obviously wrong.</p>
+
+<h2>How the attack actually works</h2>
+
+<p>The OAuth 2.0 device authorization grant exists for input-constrained devices: smart TVs, printers, and command-line tools that cannot host a browser. The device asks the identity provider for a short user code, the user enters that code on a second device, authenticates there, and the first device receives access and refresh tokens.</p>
+
+<p>An attacker simply plays the role of the device. They request a device code for a target tenant, then send the victim a lure — a shared document notice, a meeting invite, a Teams message from a compromised account — asking them to enter the code at the legitimate device login page to view the content. The victim authenticates, including MFA, because everything they see is genuine. The attacker polling in the background collects the tokens and now holds an authenticated session as the victim, often with a refresh token that survives password changes.</p>
+
+<p>Phishing-resistant MFA does not save you here: a passkey proves the victim is present, and the victim really is present — they are just authorizing the wrong session. There is also no malicious attachment or URL to score, so the first symptom is often an impossible-travel alert or a mailbox rule nobody remembers creating.</p>
+
+<h2>Why endpoint posture still matters</h2>
+
+<p>Be honest about the boundary: no endpoint auditor can see a user typing a code into a legitimate Microsoft page, and any tool claiming otherwise is overselling. The decisive control lives in your identity provider. In Microsoft Entra ID, Conditional Access authentication flow policies can block the device code flow outright, or restrict it to the specific users, devices, and locations that genuinely need it. For most organizations the correct answer is block by default and allow-list the handful of conference-room devices and CLI workflows that break.</p>
+
+<p>Where the endpoint earns its keep is everything around that control. Weak session hygiene — browsers signed in forever, stale local accounts, standing admin rights — widens the blast radius when a token leaks. A hardened endpoint narrows it and shows which machines were soft targets.</p>
+
+<h2>What to audit on every Windows machine</h2>
+
+<ul>
+<li><strong>Browser session settings.</strong> Check that enterprise browsers clear or re-authenticate sensitive sessions appropriately, that password managers are the approved ones, and that saved credentials are not scattered across unmanaged browser profiles.</li>
+<li><strong>Windows Hello and credential isolation.</strong> Credential Guard and LSASS protection do not stop a token the user voluntarily granted, but they stop the attacker who lands a foothold from harvesting everything else on the box. Verify they are actually enabled, not just licensed.</li>
+<li><strong>Local admin rights.</strong> A phished standard user is a bad day. A phished local admin is a domain incident. Audit who holds local administrator membership and remove standing rights that nobody can justify.</li>
+<li><strong>Defender and tamper protection.</strong> Post-compromise, attackers move fast to disable protections and stage tooling. Confirm real-time protection, cloud-delivered protection, and tamper protection are on, because the token theft is only the opening move.</li>
+<li><strong>Audit policy and log forwarding.</strong> Advanced audit policy and PowerShell script block logging turn a vague report into a timeline.</li>
+</ul>
+
+<h2>Where WinSentinel fits</h2>
+
+<p>WinSentinel audits the endpoint half of this problem. All 64 audit modules run at full power on a single machine for free — browser posture, credential protection, local accounts, Defender state, audit policy, and the rest — so one workstation can be checked end to end before you trust it with a signed-in session.</p>
+
+<p>The fleet question is different, and that is what Pro is for: central orchestration across many machines, compliance rollups, and drift alerts when a node regresses. Knowing that 90 percent of your fleet enforces the browser and credential settings you intended, and exactly which machines do not, is the difference between a policy document and a control.</p>
+
+<h2>The practical checklist</h2>
+
+<ol>
+<li>Block the device code flow in Conditional Access, with narrow, expiring exceptions.</li>
+<li>Alert on device code authentications in your identity logs; treat each one as worth a look.</li>
+<li>Require compliant or hybrid-joined devices for sensitive applications, so a replayed token alone is not enough.</li>
+<li>Shorten refresh token lifetimes and enable Continuous Access Evaluation where your applications support it.</li>
+<li>Audit endpoints for browser, credential, and local-admin hygiene, and fix drift before an attacker finds it.</li>
+<li>Teach users one sentence: a code someone sent you is never how you open a document.</li>
+</ol>
+
+<p>This is a legitimate protocol used exactly as designed, against organizations that never decided whether they needed it. Decide, block what you do not need, and harden the machines that remain.</p>
+  </div>
+
+  <nav class="mt-16 pt-8 border-t border-white/10 flex items-center justify-between gap-6 text-sm text-slate-400">
+    <span></span>
+    <a href="/blog/glba-safeguards-rule-on-windows-endpoints-turning-nine-requi" class="hover:text-white text-right">GLBA Safeguards Rule on Windows Endpoints: Turning Nine Requirements into Auditable Checks →</a>
+  </nav>
+</article>
+
+<div id="site-footer"></div>
+<script src="/components/nav.js"></script>
+</body>
+</html>
