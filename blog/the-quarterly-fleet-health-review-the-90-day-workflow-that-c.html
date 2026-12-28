@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Quarterly Fleet Health Review: The 90-Day Workflow That Catches What Daily Triage Misses — WinSentinel Blog</title>
+  <meta name="description" content="Daily triage catches what broke overnight. A quarterly fleet health review catches ghost machines, aging exceptions, recurring regressions, and silently failing controls before they become incidents." />
+  <meta name="theme-color" content="#0b0f17" />
+  <meta name="author" content="Saurav Bhattacharya" />
+  <meta property="og:title" content="The Quarterly Fleet Health Review: The 90-Day Workflow That Catches What Daily Triage Misses" />
+  <meta property="og:description" content="Daily triage catches what broke overnight. A quarterly fleet health review catches ghost machines, aging exceptions, recurring regressions, and silently failing controls before they become incidents." />
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-12-28" />
+  <meta property="og:url" content="https://winsentinel.ai/blog/the-quarterly-fleet-health-review-the-90-day-workflow-that-c" />
+  <meta property="og:image" content="https://winsentinel.ai/og/blog-the-quarterly-fleet-health-review-the-90-day-workflow-that-c.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://winsentinel.ai/og/blog-the-quarterly-fleet-health-review-the-90-day-workflow-that-c.png" />
+  <meta name="twitter:title" content="The Quarterly Fleet Health Review: The 90-Day Workflow That Catches What Daily Triage Misses" />
+  <meta name="twitter:description" content="Daily triage catches what broke overnight. A quarterly fleet health review catches ghost machines, aging exceptions, recurring regressions, and silently failing controls before they become incidents." />
+  <link rel="canonical" href="https://winsentinel.ai/blog/the-quarterly-fleet-health-review-the-90-day-workflow-that-c" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%2338bdf8' d='M32 4 8 14v18c0 14 10 24 24 28 14-4 24-14 24-28V14L32 4Z'/%3E%3Cpath fill='%230b0f17' d='m28 38-7-7 3-3 4 4 11-11 3 3-14 14Z'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            mono: ['ui-monospace','SFMono-Regular','Menlo','Monaco','Consolas','monospace'],
+            sans: ['Inter','ui-sans-serif','system-ui','-apple-system','Segoe UI','Roboto','sans-serif'],
+          },
+          colors: {
+            ink: { 950: '#070a11', 900: '#0b0f17', 800: '#11161f', 700: '#1a2030' },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background: radial-gradient(1200px 600px at 50% -200px, #0e1a2d 0%, #070a11 60%, #070a11 100%); }
+    .prose h2 { color: #fff; font-size: 1.5rem; font-weight: 700; margin-top: 2rem; margin-bottom: 0.75rem; }
+    .prose h3 { color: #e2e8f0; font-size: 1.125rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.5rem; }
+    .prose p { color: #cbd5e1; line-height: 1.75; margin-bottom: 1rem; }
+    .prose code { color: #7dd3fc; background: rgba(56,189,248,.08); padding: 2px 6px; border-radius: 4px; font-size: 0.875em; }
+    .prose pre { background: #11161f; border: 1px solid rgba(255,255,255,.08); border-radius: 8px; padding: 1rem; overflow-x: auto; margin: 1rem 0; }
+    .prose pre code { background: none; padding: 0; color: #e2e8f0; }
+    .prose ul { list-style: disc; padding-left: 1.5rem; color: #cbd5e1; margin-bottom: 1rem; }
+    .prose li { margin-bottom: 0.25rem; }
+    .prose a { color: #38bdf8; text-decoration: underline; text-underline-offset: 2px; }
+    .prose a:hover { color: #7dd3fc; }
+    .prose blockquote { border-left: 3px solid #38bdf8; padding-left: 1rem; color: #94a3b8; font-style: italic; margin: 1rem 0; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://winsentinel.ai/blog/the-quarterly-fleet-health-review-the-90-day-workflow-that-c",
+  "headline": "The Quarterly Fleet Health Review: The 90-Day Workflow That Catches What Daily Triage Misses",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "url": "https://winsentinel.ai/blog/the-quarterly-fleet-health-review-the-90-day-workflow-that-c",
+  "mainEntityOfPage": "https://winsentinel.ai/blog/the-quarterly-fleet-health-review-the-90-day-workflow-that-c",
+  "description": "Daily triage catches what broke overnight. A quarterly fleet health review catches ghost machines, aging exceptions, recurring regressions, and silently failing controls before they become incidents.",
+  "author": {
+    "@type": "Person",
+    "name": "Saurav Bhattacharya"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "WinSentinel",
+    "url": "https://winsentinel.ai",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://winsentinel.ai/og/default.svg"
+    }
+  },
+  "image": "https://winsentinel.ai/og/blog-the-quarterly-fleet-health-review-the-90-day-workflow-that-c.png",
+  "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://winsentinel.ai/blog",
+    "name": "WinSentinel Blog"
+  }
+}
+  </script>
+<!-- Cloudflare Web Analytics (cookieless). Token is set out-of-band; loader no-ops until configured. -->
+<script>window.__WS_CF_BEACON_TOKEN__ = "__CF_BEACON_TOKEN__";</script>
+<script defer src="/js/cf-analytics.js"></script>
+</head>
+<body class="font-sans text-slate-200 antialiased">
+
+<div id="site-header"></div>
+
+<article class="max-w-3xl mx-auto px-6 pt-14 pb-20">
+  <a href="/blog" class="text-sm text-sky-400 hover:text-sky-300">← All posts</a>
+  <time class="mt-8 block text-xs text-slate-500 uppercase tracking-wider">December 28, 2026</time>
+  <h1 class="mt-2 text-3xl md:text-4xl font-bold text-white leading-tight">The Quarterly Fleet Health Review: The 90-Day Workflow That Catches What Daily Triage Misses</h1>
+  <p class="mt-4 text-lg text-slate-300">Daily triage catches what broke overnight. A quarterly fleet health review catches ghost machines, aging exceptions, recurring regressions, and silently failing controls before they become incidents.</p>
+
+  <div class="prose mt-8">
+<p>Daily triage keeps a Windows fleet alive. It does not keep it honest. The fifteen-minute morning check catches the machine that went dark overnight and the alert that fired at 3 a.m., but it never asks the slower questions: Which exceptions have quietly become permanent? Which machines have not been seen in six weeks? Which fixes keep regressing because the underlying cause was never addressed? Those questions need a different cadence, and that cadence is the quarterly fleet health review.</p>
+
+<p>This is not a compliance exercise and it is not a report for management, although both can borrow from it. It is a working session, roughly half a day for a fleet of about a hundred machines, where one admin walks the whole estate with fresh eyes and a short list of decisions to make. Here is how to run it so it produces verdicts instead of observations.</p>
+
+<h2>Start with the denominator, not the findings</h2>
+
+<p>Every fleet review should begin by reconciling the inventory. How many machines do you believe exist, how many reported in during the last thirty days, and how many are in neither list cleanly? Machines fall out of management for boring reasons: a laptop in a drawer after a departure, a workstation reimaged under a new name while the old record lingers, a lab box that only powers on during audits. Each ghost record distorts every percentage you quote afterward, because a compliance rate computed over the wrong denominator is fiction.</p>
+
+<p>The quarterly review is where ghosts get a verdict: returned to service, formally decommissioned, or escalated as genuinely missing. A missing machine that held data is a security incident wearing an inventory costume, and the quarter is the longest it should ever wait for that determination.</p>
+
+<h2>Age every exception out loud</h2>
+
+<p>Exceptions are where fleet posture goes to die slowly. The finance workstation exempted from a hardening rule during quarter-end, the legacy application that needs a protocol everyone else retired, the executive laptop with broader local rights than policy allows. Each was reasonable on the day it was granted. None of them should be reasonable forever by default.</p>
+
+<p>List every standing exception with three fields: who owns it, why it exists, and when it was last re-justified. Anything older than one quarter without a fresh justification either gets renewed deliberately, with a new expiry date, or it gets closed. The discipline is not in saying no. The discipline is in forcing the conversation to happen on a schedule instead of never. WinSentinel surfaces per-machine findings across all 64 audit modules on a single machine for free, which makes it easy to verify exactly what an exception is costing on the box itself before you renew it.</p>
+
+<h2>Look for the regressions, not the red</h2>
+
+<p>Daily triage is drawn to red: the worst scores, the newest alerts. The quarterly review should be drawn to patterns. Which findings were fixed and then came back? A setting that reverts every month is telling you something a setting that was never fixed is not: a Group Policy conflict, an installer that resets its own permissions, a user workflow that depends on the insecure state. Fixing the symptom a fourth time is waste. The quarterly review is where you promote a recurring finding from a ticket to a root-cause investigation, or accept it as a documented exception with eyes open.</p>
+
+<p>This is also where centralized visibility earns its keep. On one machine you can see what is wrong. Across a fleet, Pro gives you the rollup: compliance trends over time, drift alerts when a node regresses from its baseline, and the ability to see whether a regression is one stubborn laptop or the first sign of a policy change breaking fifty machines at once. That distinction decides whether you send a technician or roll back a change.</p>
+
+<h2>Re-test the boring controls</h2>
+
+<p>Some controls fail silently and only reveal themselves when needed. Disk encryption that stopped escrowing recovery keys. Backups that report success and restore nothing. Local admin passwords that stopped rotating. Audit logging that filled its disk and quietly stopped. None of these page you on a Tuesday. All of them matter enormously on the worst day of the year.</p>
+
+<p>Pick a sample, five to ten machines across your segments, and actually exercise the controls: retrieve a recovery key, restore a file, confirm the rotated credential works, verify the logs you would need for an investigation actually exist and cover the retention window you claim. Sampling feels unscientific until the first time it catches a fleet-wide silent failure that every dashboard showed as green.</p>
+
+<h2>End with three lists</h2>
+
+<p>A review that ends in observations changes nothing. End with three lists, each item owned and dated. First, the closures: ghosts decommissioned, exceptions expired, findings accepted as documented risk. Second, the projects: root-cause investigations, policy changes, the segment that needs reimaging rather than another round of fixes. Third, the watch list: trends that are not problems yet, like a slowly falling patch compliance rate or a growing population of machines approaching end of support, each with the threshold that would promote it to a project next quarter.</p>
+
+<p>Then write the one-page summary while the details are fresh, and file it where next quarter's review will find it. The real product of the quarterly review is not the summary. It is the comparison: this quarter against last, exceptions aging or closing, regressions shrinking or spreading. A fleet managed only day to day drifts in the direction of whoever shouted last. A fleet reviewed quarterly drifts in the direction its admin chose. That is the whole difference, and it costs about half a day every three months.</p>
+  </div>
+
+  <nav class="mt-16 pt-8 border-t border-white/10 flex items-center justify-between gap-6 text-sm text-slate-400">
+    <span></span>
+    <a href="/blog/device-code-phishing-the-login-page-is-real-and-the-token-go" class="hover:text-white text-right">Device Code Phishing: The Login Page Is Real and the Token Goes to the Attacker →</a>
+  </nav>
+</article>
+
+<div id="site-footer"></div>
+<script src="/components/nav.js"></script>
+</body>
+</html>
