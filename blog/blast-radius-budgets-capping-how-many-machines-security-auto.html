@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Blast Radius Budgets: Capping How Many Machines Security Automation Can Touch at Once — WinSentinel Blog</title>
+  <meta name="description" content="Automated remediation can break a fleet as fast as it fixes one. Blast radius budgets cap each wave, verify health, and halt on silence before the next machines are touched." />
+  <meta name="theme-color" content="#0b0f17" />
+  <meta name="author" content="Saurav Bhattacharya" />
+  <meta property="og:title" content="Blast Radius Budgets: Capping How Many Machines Security Automation Can Touch at Once" />
+  <meta property="og:description" content="Automated remediation can break a fleet as fast as it fixes one. Blast radius budgets cap each wave, verify health, and halt on silence before the next machines are touched." />
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2027-01-01" />
+  <meta property="og:url" content="https://winsentinel.ai/blog/blast-radius-budgets-capping-how-many-machines-security-auto" />
+  <meta property="og:image" content="https://winsentinel.ai/og/blog-blast-radius-budgets-capping-how-many-machines-security-auto.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://winsentinel.ai/og/blog-blast-radius-budgets-capping-how-many-machines-security-auto.png" />
+  <meta name="twitter:title" content="Blast Radius Budgets: Capping How Many Machines Security Automation Can Touch at Once" />
+  <meta name="twitter:description" content="Automated remediation can break a fleet as fast as it fixes one. Blast radius budgets cap each wave, verify health, and halt on silence before the next machines are touched." />
+  <link rel="canonical" href="https://winsentinel.ai/blog/blast-radius-budgets-capping-how-many-machines-security-auto" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%2338bdf8' d='M32 4 8 14v18c0 14 10 24 24 28 14-4 24-14 24-28V14L32 4Z'/%3E%3Cpath fill='%230b0f17' d='m28 38-7-7 3-3 4 4 11-11 3 3-14 14Z'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            mono: ['ui-monospace','SFMono-Regular','Menlo','Monaco','Consolas','monospace'],
+            sans: ['Inter','ui-sans-serif','system-ui','-apple-system','Segoe UI','Roboto','sans-serif'],
+          },
+          colors: {
+            ink: { 950: '#070a11', 900: '#0b0f17', 800: '#11161f', 700: '#1a2030' },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background: radial-gradient(1200px 600px at 50% -200px, #0e1a2d 0%, #070a11 60%, #070a11 100%); }
+    .prose h2 { color: #fff; font-size: 1.5rem; font-weight: 700; margin-top: 2rem; margin-bottom: 0.75rem; }
+    .prose h3 { color: #e2e8f0; font-size: 1.125rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.5rem; }
+    .prose p { color: #cbd5e1; line-height: 1.75; margin-bottom: 1rem; }
+    .prose code { color: #7dd3fc; background: rgba(56,189,248,.08); padding: 2px 6px; border-radius: 4px; font-size: 0.875em; }
+    .prose pre { background: #11161f; border: 1px solid rgba(255,255,255,.08); border-radius: 8px; padding: 1rem; overflow-x: auto; margin: 1rem 0; }
+    .prose pre code { background: none; padding: 0; color: #e2e8f0; }
+    .prose ul { list-style: disc; padding-left: 1.5rem; color: #cbd5e1; margin-bottom: 1rem; }
+    .prose li { margin-bottom: 0.25rem; }
+    .prose a { color: #38bdf8; text-decoration: underline; text-underline-offset: 2px; }
+    .prose a:hover { color: #7dd3fc; }
+    .prose blockquote { border-left: 3px solid #38bdf8; padding-left: 1rem; color: #94a3b8; font-style: italic; margin: 1rem 0; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://winsentinel.ai/blog/blast-radius-budgets-capping-how-many-machines-security-auto",
+  "headline": "Blast Radius Budgets: Capping How Many Machines Security Automation Can Touch at Once",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "url": "https://winsentinel.ai/blog/blast-radius-budgets-capping-how-many-machines-security-auto",
+  "mainEntityOfPage": "https://winsentinel.ai/blog/blast-radius-budgets-capping-how-many-machines-security-auto",
+  "description": "Automated remediation can break a fleet as fast as it fixes one. Blast radius budgets cap each wave, verify health, and halt on silence before the next machines are touched.",
+  "author": {
+    "@type": "Person",
+    "name": "Saurav Bhattacharya"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "WinSentinel",
+    "url": "https://winsentinel.ai",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://winsentinel.ai/og/default.svg"
+    }
+  },
+  "image": "https://winsentinel.ai/og/blog-blast-radius-budgets-capping-how-many-machines-security-auto.png",
+  "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://winsentinel.ai/blog",
+    "name": "WinSentinel Blog"
+  }
+}
+  </script>
+<!-- Cloudflare Web Analytics (cookieless). Token is set out-of-band; loader no-ops until configured. -->
+<script>window.__WS_CF_BEACON_TOKEN__ = "__CF_BEACON_TOKEN__";</script>
+<script defer src="/js/cf-analytics.js"></script>
+</head>
+<body class="font-sans text-slate-200 antialiased">
+
+<div id="site-header"></div>
+
+<article class="max-w-3xl mx-auto px-6 pt-14 pb-20">
+  <a href="/blog" class="text-sm text-sky-400 hover:text-sky-300">← All posts</a>
+  <time class="mt-8 block text-xs text-slate-500 uppercase tracking-wider">January 1, 2027</time>
+  <h1 class="mt-2 text-3xl md:text-4xl font-bold text-white leading-tight">Blast Radius Budgets: Capping How Many Machines Security Automation Can Touch at Once</h1>
+  <p class="mt-4 text-lg text-slate-300">Automated remediation can break a fleet as fast as it fixes one. Blast radius budgets cap each wave, verify health, and halt on silence before the next machines are touched.</p>
+
+  <div class="prose mt-8">
+<p>Every IT admin has a story about the fix that worked perfectly on the test machine and then took down half the office. A registry value that was harmless on a clean Windows 11 build broke a line-of-business app on older hardware. A firewall rule that tightened one subnet severed a branch office from its file server. The change was correct. The rollout was the incident.</p>
+<p>Security automation makes this failure mode faster. An agent that can remediate a finding on one machine can remediate it on five hundred machines in the time it takes you to read the first success notification. That speed is the point — and it is exactly why automated remediation needs a blast radius budget: a hard cap on how many machines a single automated action may touch before a human, or a health signal, says it is safe to continue.</p>
+
+<h2>What a blast radius budget actually is</h2>
+<p>A blast radius budget is a limit expressed in machines, not in findings. It answers one question before any automated fix runs: <strong>if this change is wrong, how many machines are wrong with it?</strong> A budget might say that a new remediation policy may touch at most five machines, or two percent of the fleet, whichever is smaller, in its first wave. Only after those machines report back healthy — the finding cleared, no new critical findings, the agent still checking in — does the next wave unlock.</p>
+<p>This is the same idea as a canary deployment in software engineering, applied to endpoint configuration. The difference is that endpoint changes are harder to roll back than a web deploy. You cannot always redeploy a laptop that will not boot, and you cannot ssh into a machine whose network stack your fix just broke. The budget exists because the cost of being wrong scales with the number of machines touched, while the benefit of being fast does not.</p>
+
+<h2>Why dashboards cannot do this and agents can</h2>
+<p>A dashboard can show you that a finding exists on 300 machines. It cannot sequence the fix, watch the first five machines for regressions, and halt the remaining 295 when machine number three stops reporting. That requires an agent on each endpoint that knows its own state, and a central node that knows the state of the wave.</p>
+<p>This is the core design split in WinSentinel. On a single machine, the free tier runs all 64 audit modules with no limits — you can audit, see every finding, and apply fixes locally with full power. Fleet orchestration is the Pro layer: a central node coordinates agents across the organization, dispatches scan-and-fix work in waves, collects compliance rollups, and raises drift alerts when a machine regresses. The blast radius budget lives in that orchestration layer, because only the central node can see the whole wave and stop it.</p>
+
+<h2>Setting a budget that matches your risk</h2>
+<p>A sensible budget depends on how reversible the change is. A useful way to tier it:</p>
+<ul>
+<li><strong>Reversible, low-impact fixes</strong> — clearing a stale autostart entry, tightening a screen-lock timeout. A generous budget is fine: ten percent of the fleet per wave, with automatic continuation on clean reports.</li>
+<li><strong>Reversible, high-impact fixes</strong> — firewall rule changes, disabling a legacy protocol, removing local admin rights. Start at one to five machines, require a human to approve each widening, and watch for help-desk signals, not just agent telemetry.</li>
+<li><strong>Hard-to-reverse fixes</strong> — anything touching boot configuration, disk encryption, or authentication policy. Pilot on machines you can physically reach, keep the budget at a handful of nodes, and never let the wave widen on a timer alone.</li>
+</ul>
+<p>Two details matter more than the exact numbers. First, the halt condition must be automatic: if a threshold share of the wave fails verification or goes silent, the rollout stops without waiting for someone to notice. Second, silence counts as failure. An agent that stops checking in after a network change is not a success you have not heard about yet — it is the exact regression the budget was designed to catch.</p>
+
+<h2>Verification closes the loop</h2>
+<p>A wave is not done when the fix command returns success. It is done when a fresh audit on those machines confirms the finding is gone and nothing else broke. That re-audit step is what turns a blast radius budget from a speed limit into a safety system: each wave produces evidence, and the evidence gates the next wave. Without it, you are just breaking machines in smaller batches.</p>
+<p>Start small, verify, widen. The goal of security automation is not to touch every machine at once. It is to make the safe path the fast path — so the fix that used to wait for a maintenance window can ship on a Tuesday, five machines at a time, with proof at every step.</p>
+  </div>
+
+  <nav class="mt-16 pt-8 border-t border-white/10 flex items-center justify-between gap-6 text-sm text-slate-400">
+    <span></span>
+    <a href="/blog/the-browser-became-the-operating-system-auditing-the-workspa" class="hover:text-white text-right">The Browser Became the Operating System: Auditing the Workspace Attackers Actually Target →</a>
+  </nav>
+</article>
+
+<div id="site-footer"></div>
+<script src="/components/nav.js"></script>
+</body>
+</html>
