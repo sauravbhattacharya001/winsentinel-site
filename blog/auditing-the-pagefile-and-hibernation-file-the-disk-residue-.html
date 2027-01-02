@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Auditing the Pagefile and Hibernation File: The Disk Residue That Outlives a Session — WinSentinel Blog</title>
+  <meta name="description" content="Pagefile.sys and hiberfil.sys quietly preserve memory after logoff. Here is how to audit clearing, encryption, and exposure on Windows, and roll the check across a fleet." />
+  <meta name="theme-color" content="#0b0f17" />
+  <meta name="author" content="Saurav Bhattacharya" />
+  <meta property="og:title" content="Auditing the Pagefile and Hibernation File: The Disk Residue That Outlives a Session" />
+  <meta property="og:description" content="Pagefile.sys and hiberfil.sys quietly preserve memory after logoff. Here is how to audit clearing, encryption, and exposure on Windows, and roll the check across a fleet." />
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2027-01-02" />
+  <meta property="og:url" content="https://winsentinel.ai/blog/auditing-the-pagefile-and-hibernation-file-the-disk-residue-" />
+  <meta property="og:image" content="https://winsentinel.ai/og/blog-auditing-the-pagefile-and-hibernation-file-the-disk-residue-.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://winsentinel.ai/og/blog-auditing-the-pagefile-and-hibernation-file-the-disk-residue-.png" />
+  <meta name="twitter:title" content="Auditing the Pagefile and Hibernation File: The Disk Residue That Outlives a Session" />
+  <meta name="twitter:description" content="Pagefile.sys and hiberfil.sys quietly preserve memory after logoff. Here is how to audit clearing, encryption, and exposure on Windows, and roll the check across a fleet." />
+  <link rel="canonical" href="https://winsentinel.ai/blog/auditing-the-pagefile-and-hibernation-file-the-disk-residue-" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%2338bdf8' d='M32 4 8 14v18c0 14 10 24 24 28 14-4 24-14 24-28V14L32 4Z'/%3E%3Cpath fill='%230b0f17' d='m28 38-7-7 3-3 4 4 11-11 3 3-14 14Z'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            mono: ['ui-monospace','SFMono-Regular','Menlo','Monaco','Consolas','monospace'],
+            sans: ['Inter','ui-sans-serif','system-ui','-apple-system','Segoe UI','Roboto','sans-serif'],
+          },
+          colors: {
+            ink: { 950: '#070a11', 900: '#0b0f17', 800: '#11161f', 700: '#1a2030' },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background: radial-gradient(1200px 600px at 50% -200px, #0e1a2d 0%, #070a11 60%, #070a11 100%); }
+    .prose h2 { color: #fff; font-size: 1.5rem; font-weight: 700; margin-top: 2rem; margin-bottom: 0.75rem; }
+    .prose h3 { color: #e2e8f0; font-size: 1.125rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.5rem; }
+    .prose p { color: #cbd5e1; line-height: 1.75; margin-bottom: 1rem; }
+    .prose code { color: #7dd3fc; background: rgba(56,189,248,.08); padding: 2px 6px; border-radius: 4px; font-size: 0.875em; }
+    .prose pre { background: #11161f; border: 1px solid rgba(255,255,255,.08); border-radius: 8px; padding: 1rem; overflow-x: auto; margin: 1rem 0; }
+    .prose pre code { background: none; padding: 0; color: #e2e8f0; }
+    .prose ul { list-style: disc; padding-left: 1.5rem; color: #cbd5e1; margin-bottom: 1rem; }
+    .prose li { margin-bottom: 0.25rem; }
+    .prose a { color: #38bdf8; text-decoration: underline; text-underline-offset: 2px; }
+    .prose a:hover { color: #7dd3fc; }
+    .prose blockquote { border-left: 3px solid #38bdf8; padding-left: 1rem; color: #94a3b8; font-style: italic; margin: 1rem 0; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://winsentinel.ai/blog/auditing-the-pagefile-and-hibernation-file-the-disk-residue-",
+  "headline": "Auditing the Pagefile and Hibernation File: The Disk Residue That Outlives a Session",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "url": "https://winsentinel.ai/blog/auditing-the-pagefile-and-hibernation-file-the-disk-residue-",
+  "mainEntityOfPage": "https://winsentinel.ai/blog/auditing-the-pagefile-and-hibernation-file-the-disk-residue-",
+  "description": "Pagefile.sys and hiberfil.sys quietly preserve memory after logoff. Here is how to audit clearing, encryption, and exposure on Windows, and roll the check across a fleet.",
+  "author": {
+    "@type": "Person",
+    "name": "Saurav Bhattacharya"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "WinSentinel",
+    "url": "https://winsentinel.ai",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://winsentinel.ai/og/default.svg"
+    }
+  },
+  "image": "https://winsentinel.ai/og/blog-auditing-the-pagefile-and-hibernation-file-the-disk-residue-.png",
+  "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://winsentinel.ai/blog",
+    "name": "WinSentinel Blog"
+  }
+}
+  </script>
+<!-- Cloudflare Web Analytics (cookieless). Token is set out-of-band; loader no-ops until configured. -->
+<script>window.__WS_CF_BEACON_TOKEN__ = "__CF_BEACON_TOKEN__";</script>
+<script defer src="/js/cf-analytics.js"></script>
+</head>
+<body class="font-sans text-slate-200 antialiased">
+
+<div id="site-header"></div>
+
+<article class="max-w-3xl mx-auto px-6 pt-14 pb-20">
+  <a href="/blog" class="text-sm text-sky-400 hover:text-sky-300">← All posts</a>
+  <time class="mt-8 block text-xs text-slate-500 uppercase tracking-wider">January 2, 2027</time>
+  <h1 class="mt-2 text-3xl md:text-4xl font-bold text-white leading-tight">Auditing the Pagefile and Hibernation File: The Disk Residue That Outlives a Session</h1>
+  <p class="mt-4 text-lg text-slate-300">Pagefile.sys and hiberfil.sys quietly preserve memory after logoff. Here is how to audit clearing, encryption, and exposure on Windows, and roll the check across a fleet.</p>
+
+  <div class="prose mt-8">
+<p>Logging off does not erase memory. It only ends a session. Two files at the root of the system volume quietly preserve pieces of that memory on disk: <strong>pagefile.sys</strong>, where Windows writes memory pages it evicts from RAM, and <strong>hiberfil.sys</strong>, where it writes a compressed image of memory for hibernation and Fast Startup. Both can outlive the session that created them by weeks. If your hardening baseline never mentions them, you have an unexamined copy of RAM sitting on every machine.</p>
+
+<h2>What actually lands in these files</h2>
+<p>Anything that was in pageable memory can be paged out: document text, browser content, decrypted keys, authentication tokens, database buffers, and fragments of credentials that applications handled in plaintext. The pagefile is not a tidy archive, but forensic tools have parsed pagefile.sys for decades, and string carving alone routinely recovers material users believed was gone. Hiberfil.sys is more complete still. A full hibernation file is effectively a memory image, and even the reduced hiberfil used by Fast Startup preserves the kernel session. An attacker who obtains either file obtains a memory-acquisition artifact without ever touching live RAM.</p>
+
+<h2>Encryption changes the calculus, but does not end it</h2>
+<p>On a BitLocker-encrypted volume that is powered off, pagefile and hiberfil residue is protected at rest, and for many laptops that is an acceptable answer. The exposure cases are the ones around that ideal: unencrypted volumes, machines stolen while asleep rather than shut down, dual-boot configurations that can mount the Windows volume from another operating system, backup images and volume shadow copies that capture the files in a readable state, and help-desk or forensic workflows that copy them somewhere less protected. The audit question is therefore not simply whether the files exist. It is whether their contents are encrypted, who can read them, and whether the machine class justifies keeping them at all.</p>
+
+<h2>The five checks that matter</h2>
+<ol>
+<li><strong>Pagefile location and clearing.</strong> Confirm where the pagefile lives and whether it sits on an encrypted volume. Then check the <em>ClearPageFileAtShutdown</em> value under <code>HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management</code>. When set to 1, Windows overwrites the pagefile during shutdown. The cost is shutdown time proportional to pagefile size, which is exactly why the setting is often disabled without a recorded decision.</li>
+<li><strong>Hibernation state and type.</strong> Run <code>powercfg /a</code> to see which sleep states are available, and check whether hibernation and Fast Startup (<em>HiberbootEnabled</em>) are enabled. On shared, kiosk, and high-sensitivity machines, disabling hibernation entirely removes the file. On executive laptops with BitLocker and a PIN, keeping it may be the right trade. Either way, it should be a decision, not a default nobody reviewed.</li>
+<li><strong>Encryption and protectors.</strong> <code>manage-bde -status</code> tells you whether the volume holding these files is actually encrypted and which protectors guard it. TPM-only protection on a machine that sleeps in a bag is a weaker story than TPM plus PIN on a machine that shuts down.</li>
+<li><strong>Crash dump configuration.</strong> Check <em>CrashDumpType</em> and the dump file path under <code>HKLM\SYSTEM\CurrentControlSet\Control\CrashControl</code>. A complete memory dump writes the contents of RAM through the pagefile to a dump file, creating a third residue artifact that is often retained far longer than anyone intended.</li>
+<li><strong>Access control.</strong> Verify that only SYSTEM and administrators can read these files, and think about who else effectively can: backup operators, shadow-copy access, and anyone who can boot alternate media against an unencrypted disk.</li>
+</ol>
+
+<pre><code>reg query "HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management" /v ClearPageFileAtShutdown
+powercfg /a
+manage-bde -status</code></pre>
+
+<h2>What not to do</h2>
+<p>Do not disable the pagefile entirely as a security measure. It does not stop hibernation or crash dumps from writing memory to disk, it can cause commit-limit failures under memory pressure, and it removes the crash dumps you need when a driver fault takes a machine down. The goal is controlled residue, not a fragile machine. Equally, do not enable pagefile clearing fleet-wide without warning users: on a machine with a large pagefile, shutdown can take minutes, and a control that surprises people gets quietly reverted by the first administrator who fields the complaint.</p>
+
+<h2>A baseline by machine class</h2>
+<ul>
+<li><strong>Shared and kiosk machines:</strong> hibernation off, Fast Startup off, pagefile clearing on, BitLocker on. The next user should inherit nothing from the last session.</li>
+<li><strong>Standard laptops:</strong> BitLocker with TPM and PIN, hibernation permitted, pagefile clearing decided explicitly and documented either way.</li>
+<li><strong>Servers:</strong> pagefile on the encrypted system volume, crash dump type chosen deliberately, dump retention bounded, and access to dump files treated as access to memory.</li>
+<li><strong>High-sensitivity workstations:</strong> all of the above, plus hibernation disabled and shutdown, not sleep, as the expected end-of-day state.</li>
+</ul>
+
+<h2>Where WinSentinel fits</h2>
+<p>These are configuration facts, and configuration facts drift: a feature update resets a value, a Group Policy refresh overwrites a local setting, a replacement laptop ships with different defaults. WinSentinel audits this class of setting on a single machine at full power in the free tier, across all 64 audit modules, so one workstation can be checked end to end before it is trusted. For organizations, the Pro tier adds the fleet layer: central orchestration, compliance rollups, and drift alerts when a machine that was clearing its pagefile quietly stops. The check itself is the same; what changes at fleet scale is knowing, continuously, which machines still pass it.</p>
+
+<p>Verify any change the way you would verify a backup: apply it, shut the machine down fully, and confirm the resulting state on the next boot with resultant policy, not just the value you intended to set. Memory residue is invisible in normal use, which is precisely why it belongs in a written baseline. The files are already there. The only question is whether anyone has decided what they are allowed to remember.</p>
+  </div>
+
+  <nav class="mt-16 pt-8 border-t border-white/10 flex items-center justify-between gap-6 text-sm text-slate-400">
+    <span></span>
+    <a href="/blog/blast-radius-budgets-capping-how-many-machines-security-auto" class="hover:text-white text-right">Blast Radius Budgets: Capping How Many Machines Security Automation Can Touch at Once →</a>
+  </nav>
+</article>
+
+<div id="site-footer"></div>
+<script src="/components/nav.js"></script>
+</body>
+</html>
